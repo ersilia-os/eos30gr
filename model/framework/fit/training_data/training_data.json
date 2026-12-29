@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos30gr",
+  "slug": "deepherg",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The network was trained on six cut-offs at once (10 to 100 uM); only the 80 uM output is served, so only its labels are stored.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "train_split",
+  "n_trained": 3939,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "activity_80",
+      "status": "extracted",
+      "file": "data/activity_80.csv",
+      "n_rows": 3939,
+      "n_positives": 3473,
+      "label_type": "binarised",
+      "label_rule": "1 = hERG IC50 below 10 uM, 0 = IC50 above 80 uM (the authors' 80 uM set)",
+      "cut_chosen_by": "authors",
+      "n_excluded": 6445,
+      "n_dropped": 15,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos30gr/tree/47ef96195614924b02c5f991da1116c06d4db647/model/framework/train/data",
+      "source_key": "training_set.csv, column activity80",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "train.py fits on training_set.csv; Table S4 of the paper's supplement has the same 0/1 columns.",
+      "note": "The other cut-offs are in the source table, not in this file. 15 training rows were left out because RDKit could not read them. Not stored: the validation set (490 rows) and the test set (485).",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
